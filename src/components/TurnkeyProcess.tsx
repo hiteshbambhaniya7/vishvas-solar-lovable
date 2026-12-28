@@ -42,33 +42,39 @@ const defaultSteps: ProcessStep[] = [
 export const solarSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Site Survey & 3D Modeling",
+    title: "Site Survey",
     description:
-      "Drone mapping and digital sensors to analyze structural load, sun trajectory, and shadow obstacles.",
+      "Comprehensive rooftop evaluation, shadow analysis, and structural load assessment.",
   },
   {
     step: "02",
-    title: "Engineering & ROI Blueprint",
+    title: "Quotation",
     description:
-      "Detailed CAD architectural layout, monthly generation forecasts, bill savings, and payback blueprint.",
+      "Transparent system sizing, subsidy breakdown, and customized financial proposal.",
   },
   {
     step: "03",
-    title: "DISCOM & Subsidy Filing",
+    title: "Engineer Visit",
     description:
-      "Complete regulatory paperwork with state electricity boards, CEIG approvals, and direct subsidy registration.",
+      "Detailed on-site technical inspection and layout planning by our certified solar engineer.",
   },
   {
     step: "04",
-    title: "Certified 48h Installation",
+    title: "Structure Finalization",
     description:
-      "Licensed technicians install anodized aluminum structures, DC cabling, surge arrestors, and Tier-1 solar panels.",
+      "Precision mounting structure alignment engineered for durability and wind-load safety.",
   },
   {
     step: "05",
-    title: "Grid Sync & App Handover",
+    title: "Actual Fitting of Solar Panel",
     description:
-      "Bi-directional meter testing, grid synchronization, and real-time mobile app performance monitoring setup.",
+      "Certified installation of Tier-1 solar panels with weatherproof hardware and neat finish.",
+  },
+  {
+    step: "06",
+    title: "Electrical Supervision",
+    description:
+      "Supervisor-led electrical wiring, inverter integration, earthing, and final safety testing.",
   },
 ];
 
@@ -138,8 +144,8 @@ export function TurnkeyProcess({
           </h2>
         </div>
 
-        {/* 5 Steps horizontal grid */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+        {/* Steps grid */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           {steps.map((step, idx) => {
             const isActive = activeStepIndex === idx;
             return (

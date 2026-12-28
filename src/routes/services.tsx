@@ -1,17 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import {
   Sun,
   Building2,
-  Flame,
   Wrench,
-  BatteryCharging,
   CheckCircle2,
-  ChevronDown,
   ArrowRight,
-  ShieldAlert,
-  Layers,
-  FileCheck2,
 } from "lucide-react";
 
 import { Navbar } from "@/components/Navbar";
@@ -22,24 +15,23 @@ import { FaqSection } from "@/components/FaqSection";
 import { SavingsCtaSection } from "@/components/SavingsCtaSection";
 
 import photovoltaic from "@/assets/photovoltaic.jpg";
-import thermal from "@/assets/thermal.jpg";
 import servicesImg from "@/assets/services.jpg";
 import heroRoof from "@/assets/hero-roof.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Solar Services & Installation Process — Solario" },
+      { title: "Solar Services & Installation Process — Vishwas Solar" },
       {
         name: "description",
         content:
-          "Explore Solario's turnkey residential rooftop solar, commercial EPC, solar thermal systems, and comprehensive O&M preventive care with our 5-step installation process.",
+          "Explore Vishwas Solar's residential rooftop solar, commercial solar solutions, and maintenance services with our 6-step installation process.",
       },
-      { property: "og:title", content: "Solar Services & Installation Process — Solario" },
+      { property: "og:title", content: "Solar Services & Installation Process — Vishwas Solar" },
       {
         property: "og:description",
         content:
-          "From 3D shadow analysis to DISCOM net-metering liaisoning and 24/7 telemetry monitoring.",
+          "From site survey and quotation to certified panel fitting and electrical supervision.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -83,23 +75,6 @@ const serviceList = [
     ctaLink: "/contact",
   },
   {
-    id: "thermal",
-    icon: Flame,
-    image: thermal,
-    tag: "Thermal Engineering",
-    title: "Solar Thermal & Water Heating",
-    description:
-      "High-efficiency solar water heating systems for commercial kitchens, hotels, process industries, and multi-story residential apartments.",
-    features: [
-      "Pressurized evacuated tube (ETC) and flat plate collector (FPC) systems",
-      "Up to 80% reduction in commercial water heating fuel expenses",
-      "Food-grade stainless steel storage tanks with polyurethane insulation",
-      "Hybrid electric and biomass backup integration for cloudy seasons",
-    ],
-    cta: "Inquire About Thermal",
-    ctaLink: "/contact",
-  },
-  {
     id: "om",
     icon: Wrench,
     image: photovoltaic,
@@ -114,23 +89,6 @@ const serviceList = [
       "24/7 cloud telemetry alerting and rapid on-site dispatch within 4 hours",
     ],
     cta: "Book Maintenance Audit",
-    ctaLink: "/contact",
-  },
-  {
-    id: "bess",
-    icon: BatteryCharging,
-    image: servicesImg,
-    tag: "Energy Storage",
-    title: "Battery Energy Storage (BESS)",
-    description:
-      "Intelligent hybrid solar solutions paired with lithium-ion storage to safeguard your critical operations against power cuts and peak tariff surges.",
-    features: [
-      "Lithium Iron Phosphate (LiFePO4) chemistry with 6,000+ lifecycle guarantee",
-      "Millisecond automatic transfer switch (ATS) for zero-interruption backup",
-      "Peak-shaving and time-of-day (TOD) tariff optimization software",
-      "Safe modular scalability from 5 kWh residential to 500 kWh industrial",
-    ],
-    cta: "Explore Storage Options",
     ctaLink: "/contact",
   },
 ];
@@ -212,7 +170,7 @@ function ServicesPage() {
             {/* Top Tag Badge */}
             <div className="relative z-10 self-start">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white border border-white/20 shadow-sm">
-                <span>Turnkey Solar Engineering</span>
+                <span>Trusted Solar Solutions</span>
               </div>
             </div>
 
@@ -246,7 +204,7 @@ function ServicesPage() {
                     href="#process"
                     className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 backdrop-blur-md px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 shadow-sm cursor-pointer"
                   >
-                    <span>View 5-Step Process</span>
+                    <span>View 6-Step Process</span>
                   </a>
                 </div>
               </div>
@@ -339,30 +297,14 @@ function ServicesPage() {
         </div>
       </section>
 
-      {/* 5-Step Process Overview - Borderless minimal reference design */}
+      {/* 6-Step Installation Process */}
       <div id="process" className="bg-white dark:bg-neutral-900 py-6">
-        <TurnkeyProcess label="Workflow" title="Our 5-Step" subtitle="Turnkey Process" steps={solarSteps} />
-
-        <div className="mx-auto max-w-6xl px-6 pb-12">
-          <div className="rounded-lg bg-brand-soft p-6 text-center sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 text-left">
-              <div>
-                <h4 className="font-display text-lg font-bold text-brand-deep">
-                  Need an Immediate Engineering Feasibility Audit?
-                </h4>
-                <p className="text-xs text-brand-deep/80 sm:text-sm">
-                  Our certified site surveyors can inspect your rooftop within 48 hours.
-                </p>
-              </div>
-              <Link
-                to="/contact"
-                className="inline-flex rounded-full btn-shade-navy px-6 py-3 text-xs font-bold uppercase tracking-wider text-brand-foreground transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-md hover:shadow-lg hover:shadow-navy/30"
-              >
-                Schedule Site Inspection
-              </Link>
-            </div>
-          </div>
-        </div>
+        <TurnkeyProcess
+          label="Workflow"
+          title="Our 6-Step"
+          subtitle="Installation Process"
+          steps={solarSteps}
+        />
       </div>
 
       {/* Interactive FAQ Accordion matching reference design */}

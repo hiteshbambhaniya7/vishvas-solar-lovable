@@ -22,7 +22,7 @@ export function WhatsAppCTA() {
     setHasInteracted(true);
   };
 
-  const whatsappNumber = "91258789457";
+  const whatsappNumber = "919601063448";
   const defaultMessage = encodeURIComponent(
     "Hello Vishvas Solar Team! I am interested in solar solutions and would like to get a quote."
   );
