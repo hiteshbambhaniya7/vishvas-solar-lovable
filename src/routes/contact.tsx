@@ -38,17 +38,17 @@ export const Route = createFileRoute("/contact")({
   },
   head: () => ({
     meta: [
-      { title: "Contact Us & Book Free Site Survey — Solario" },
+      { title: "Contact Us — Vishwas Solar" },
       {
         name: "description",
         content:
-          "Connect with Solario's certified solar EPC engineers. Schedule a shadow-free rooftop survey, consult on subsidies, or visit our headquarters in Gujarat.",
+          "Connect with Vishwas Green Energy Pvt. Ltd. (Vishwas Solar). Call +919601063448 or email vishwasgreensolar@gmail.com for solar consultation.",
       },
-      { property: "og:title", content: "Contact Us & Book Free Site Survey — Solario" },
+      { property: "og:title", content: "Contact Us — Vishwas Solar" },
       {
         property: "og:description",
         content:
-          "Fast response within 2 hours. Free 3D shadow survey, subsidy liaisoning, and turnkey quote.",
+          "Clean Energy - Green Future - Better Tomorrow. Contact Vishwas Solar for residential and commercial solar solutions.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -129,16 +129,7 @@ function ContactPage() {
     const phoneRegex = /^[6-9]\d{9}$/;
     const cleanPhone = formData.phone.replace(/[\s-+]/g, "");
     if (!cleanPhone || !phoneRegex.test(cleanPhone)) {
-      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g. 9876543210).";
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim() || !emailRegex.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
-    if (!formData.city.trim()) {
-      newErrors.city = "Please enter your city or district.";
+      newErrors.phone = "Please enter a valid 10-digit Indian mobile number (e.g. 9601063448).";
     }
 
     setErrors(newErrors);
@@ -155,7 +146,7 @@ function ContactPage() {
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-      setReferenceId(`SOL-${Math.floor(100000 + Math.random() * 900000)}`);
+      setReferenceId(`VGE-${Math.floor(100000 + Math.random() * 900000)}`);
     }, 600);
   };
 
@@ -223,11 +214,11 @@ function ContactPage() {
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 text-brand" />
                   </a>
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+919601063448"
                     className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 backdrop-blur-md px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 shadow-sm cursor-pointer"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    <span>Call Engineers</span>
+                    <span>+91 96010 63448</span>
                   </a>
                 </div>
               </div>
@@ -382,7 +373,7 @@ function ContactPage() {
                         htmlFor={emailId}
                         className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1.5"
                       >
-                        Email Address <span className="text-destructive">*</span>
+                        Email Address (Optional)
                       </label>
                       <input
                         id={emailId}
@@ -414,7 +405,7 @@ function ContactPage() {
                         htmlFor={cityId}
                         className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1.5"
                       >
-                        City / District <span className="text-destructive">*</span>
+                        City / District (Optional)
                       </label>
                       <input
                         id={cityId}
@@ -539,12 +530,11 @@ function ContactPage() {
                       Call Our Engineers
                     </span>
                     <a
-                      href="tel:+91258789457"
+                      href="tel:+919601063448"
                       className="font-display text-base font-bold text-foreground hover:text-brand"
                     >
-                      +91 258 789 457
+                      +91 96010 63448
                     </a>
-                    <span className="block text-xs text-muted-foreground">+91 98765 43210 (Toll Free)</span>
                   </div>
                 </div>
 
@@ -557,13 +547,13 @@ function ContactPage() {
                       Email Inquiries
                     </span>
                     <a
-                      href="mailto:hello@solario-solar.com"
+                      href="mailto:vishwasgreensolar@gmail.com"
                       className="font-medium text-foreground hover:text-brand"
                     >
-                      hello@solario-solar.com
+                      vishwasgreensolar@gmail.com
                     </a>
                     <span className="block text-xs text-muted-foreground">
-                      support@solario-solar.com
+                      vishwasgreenenergy.com
                     </span>
                   </div>
                 </div>
@@ -577,7 +567,7 @@ function ContactPage() {
                       Office Location
                     </span>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Solario Clean Energy Park, Highway Tech Corridor, Gujarat 380054, India.
+                      Vishwas Green Energy Pvt. Ltd., Gujarat, India.
                     </p>
                   </div>
                 </div>
@@ -608,7 +598,7 @@ function ContactPage() {
               </div>
               <div className="h-52 w-full bg-secondary">
                 <iframe
-                  title="Solario Headquarters Location"
+                  title="Vishwas Solar Location"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117498.4237190013!2d72.48202568444738!3d23.030006764516104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
@@ -629,7 +619,7 @@ function ContactPage() {
                 assistance, reach our 24/7 technical hotline.
               </p>
               <a
-                href="tel:+91258789457"
+                href="tel:+919601063448"
                 className="group mt-4 inline-flex items-center gap-2 rounded-full btn-shade-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-navy transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer shadow-md hover:shadow-xl"
               >
                 <span>24/7 O&amp;M Hotline</span>

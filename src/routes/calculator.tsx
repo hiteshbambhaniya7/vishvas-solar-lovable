@@ -1,14 +1,10 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState, useId } from "react";
 import {
   Zap,
   TrendingDown,
-  Award,
-  Leaf,
-  ArrowRight,
+  Phone,
   ShieldCheck,
-  CheckCircle2,
-  AlertCircle,
   HelpCircle,
 } from "lucide-react";
 
@@ -19,17 +15,17 @@ import { SectionLabel } from "@/components/SectionLabel";
 export const Route = createFileRoute("/calculator")({
   head: () => ({
     meta: [
-      { title: "Solar Savings & Subsidy Calculator — Solario" },
+      { title: "Solar Savings & Subsidy Calculator — Vishwas Solar" },
       {
         name: "description",
         content:
-          "Calculate your recommended rooftop solar system size, monthly electricity bill savings, PM Surya Ghar government subsidies, and payback period in seconds.",
+          "Estimate your approximate rooftop solar system size, monthly electricity bill savings, PM Surya Ghar government subsidies, and payback period.",
       },
-      { property: "og:title", content: "Solar Savings & Subsidy Calculator — Solario" },
+      { property: "og:title", content: "Solar Savings & Subsidy Calculator — Vishwas Solar" },
       {
         property: "og:description",
         content:
-          "Instant formula-based solar estimation tool. Check system size, cost, subsidy, and 25-year lifetime financial gain.",
+          "Approximate solar estimation tool. Check system size, cost, subsidy, and payback period.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -37,16 +33,23 @@ export const Route = createFileRoute("/calculator")({
   component: CalculatorPage,
 });
 
-function CalculatorPage() {
-  const navigate = useNavigate();
+const SYSTEM_TIERS_620W = [2.18, 3.24, 3.72, 4.25, 4.96, 5.45];
 
+function snapToSystemTier(rawKw: number): number {
+  if (rawKw <= 5.8) {
+    return SYSTEM_TIERS_620W.reduce((prev, curr) =>
+      Math.abs(curr - rawKw) < Math.abs(prev - rawKw) ? curr : prev
+    );
+  }
+  return Math.max(1, Math.round(rawKw * 10) / 10);
+}
+
+function CalculatorPage() {
   // State
   const [consumerType, setConsumerType] = useState<"residential" | "commercial">("residential");
-  const [monthlyBill, setMonthlyBill] = useState<number>(6000);
-  const [roofArea, setRoofArea] = useState<number>(800);
+  const [monthlyBill, setMonthlyBill] = useState<number>(3500);
 
   const billInputId = useId();
-  const roofInputId = useId();
 
   // Mathematical Parameters
   const isResidential = consumerType === "residential";
@@ -56,20 +59,12 @@ function CalculatorPage() {
   // Consumption
   const monthlyConsumptionUnits = Math.round(monthlyBill / tariff);
 
-  // System Sizing (120 units per kW/month; 100 sq.ft required per kW)
-  const consumptionBasedSize = monthlyConsumptionUnits / 120;
-  const areaBasedMaxCap = roofArea / 100;
-
-  // Recommended size is constrained by roof or consumption, clamped at minimum 1 kW
-  const rawSize = Math.min(consumptionBasedSize, areaBasedMaxCap);
-  const recommendedSize = Math.max(1, Math.round(rawSize * 10) / 10);
-
-  const requiredRoofArea = Math.round(recommendedSize * 100);
-  const isRoofConstrained = areaBasedMaxCap < consumptionBasedSize;
+  // System Sizing (620W module tiers up to 5.45 kW; ~130 units/kW/month so 3.24 kW ≈ 420 units)
+  const consumptionBasedSize = monthlyConsumptionUnits / 130;
+  const recommendedSize = snapToSystemTier(consumptionBasedSize);
 
   // Generation
-  const monthlyGeneration = Math.round(recommendedSize * 120);
-  const annualGeneration = monthlyGeneration * 12;
+  const monthlyGeneration = Math.round(recommendedSize * 129.63);
 
   // Financials
   const monthlySavings = Math.round(Math.min(monthlyConsumptionUnits, monthlyGeneration) * tariff);
@@ -90,24 +85,6 @@ function CalculatorPage() {
 
   const netCost = Math.max(0, grossSystemCost - subsidy);
   const paybackYears = annualSavings > 0 ? (netCost / annualSavings).toFixed(1) : "0.0";
-  const lifetimeSavings = Math.max(0, annualSavings * 25 - netCost);
-
-  // Environmental
-  const co2OffsetTons = ((annualGeneration * 0.82) / 1000).toFixed(1);
-  const treesEquivalent = Math.round(annualGeneration * 0.04);
-
-  const handleBookSurvey = () => {
-    navigate({
-      to: "/contact",
-      search: {
-        type: consumerType,
-        bill: monthlyBill.toString(),
-        size: recommendedSize.toString(),
-        savings: annualSavings.toString(),
-        cost: netCost.toString(),
-      } as any,
-    });
-  };
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -117,17 +94,13 @@ function CalculatorPage() {
           <Navbar variant="surface" activePath="/calculator" />
 
           <div className="mt-12 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-foreground">
-              <span>Instant Client-Side Estimator</span>
-            </div>
-
-            <h1 className="mt-6 font-display text-5xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
               Solar Savings<br />
               Calculator
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              Estimate your ideal solar power plant capacity, immediate monthly electricity bill
-              savings, PM Surya Ghar subsidy eligibility, and 25-year return on investment.
+              Estimate your approximate solar power plant capacity, monthly electricity bill
+              savings, PM Surya Ghar subsidy eligibility, and payback period.
             </p>
           </div>
         </div>
@@ -217,70 +190,18 @@ function CalculatorPage() {
                 <span>₹1,00,000+</span>
               </div>
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Estimated average consumption: ~<strong>{monthlyConsumptionUnits} kWh/month</strong>
+                Approx. monthly consumption: <strong>~{monthlyConsumptionUnits} units/month</strong>
               </p>
-            </div>
-
-            {/* Available Roof Area Slider */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor={roofInputId}
-                  className="font-display text-sm font-bold text-foreground"
-                >
-                  Available Shadow-Free Rooftop Area (Sq. Ft.)
-                </label>
-                <div className="flex items-center rounded-lg border border-border bg-background px-3 py-1 text-sm font-bold text-brand">
-                  <input
-                    id={roofInputId}
-                    type="number"
-                    min={100}
-                    max={20000}
-                    step={50}
-                    value={roofArea}
-                    onChange={(e) => setRoofArea(Number(e.target.value) || 0)}
-                    className="w-20 bg-transparent text-right font-display text-sm font-bold outline-none"
-                  />
-                  <span className="ml-1 text-xs text-muted-foreground">sq.ft</span>
-                </div>
-              </div>
-
-              <input
-                type="range"
-                min={100}
-                max={5000}
-                step={50}
-                value={roofArea}
-                onChange={(e) => setRoofArea(Number(e.target.value))}
-                className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-secondary accent-brand"
-                aria-label="Available rooftop area in square feet"
-              />
-
-              <div className="mt-2 flex justify-between text-[11px] font-semibold text-muted-foreground">
-                <span>100 sq.ft</span>
-                <span>2,500 sq.ft</span>
-                <span>5,000+ sq.ft</span>
-              </div>
-
-              {isRoofConstrained && (
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-gold-soft p-3 text-xs text-navy border border-gold/30">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-gold-dark" />
-                  <span>
-                    Your rooftop area ({roofArea} sq.ft) limits system size to {recommendedSize} kW.
-                    A full offset would require ~{Math.round(consumptionBasedSize * 100)} sq.ft.
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Quick Benefits Note */}
             <div className="mt-8 rounded-lg bg-secondary/80 p-4 text-xs text-muted-foreground">
               <div className="flex items-center gap-2 font-bold text-foreground mb-1">
                 <ShieldCheck className="h-4 w-4 text-brand" />
-                <span>Our Engineering Guarantee</span>
+                <span>Approximate Estimate Notice</span>
               </div>
-              All estimates adhere to MNRE solar irradiation models for India. Net meter approval &amp;
-              subsidy filing are managed 100% by our certified liaisoning officers.
+              All values shown are approximate estimates based on 620W solar module tiers. Call our
+              team for an exact site-specific quotation.
             </div>
           </div>
 
@@ -290,36 +211,26 @@ function CalculatorPage() {
             <div className="relative overflow-hidden rounded-lg border border-white/10 bg-gradient-to-r from-navy-dark via-navy to-green-dark p-6 text-white shadow-xl sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-white/80">
-                  Recommended System Capacity
+                  Approx. Recommended Capacity
                 </span>
                 <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white border border-white/20 backdrop-blur-sm">
-                  Optimal Match
+                  620W Panel Tier
                 </span>
               </div>
 
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="font-display text-5xl font-black text-white sm:text-6xl">
-                  {recommendedSize}
+                  ~{recommendedSize}
                 </span>
                 <span className="font-display text-2xl font-extrabold text-brand-soft">kW System</span>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 text-left">
-                <div>
-                  <div className="text-[11px] uppercase tracking-wider text-white/75">
-                    Monthly Generation
-                  </div>
-                  <div className="mt-1 font-display text-xl font-bold text-white">
-                    ~{monthlyGeneration} <span className="text-xs font-normal text-white/80">units</span>
-                  </div>
+              <div className="mt-6 border-t border-white/15 pt-5 text-left">
+                <div className="text-[11px] uppercase tracking-wider text-white/75">
+                  Approx. Monthly Generation
                 </div>
-                <div>
-                  <div className="text-[11px] uppercase tracking-wider text-white/75">
-                    Roof Area Required
-                  </div>
-                  <div className="mt-1 font-display text-xl font-bold text-white">
-                    ~{requiredRoofArea} <span className="text-xs font-normal text-white/80">sq.ft</span>
-                  </div>
+                <div className="mt-1 font-display text-xl font-bold text-white">
+                  ~{monthlyGeneration} <span className="text-xs font-normal text-white/80">units</span>
                 </div>
               </div>
             </div>
@@ -329,30 +240,30 @@ function CalculatorPage() {
               <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Monthly Bill Savings
+                    Approx. Monthly Savings
                   </span>
                   <TrendingDown className="h-4 w-4 text-brand" />
                 </div>
                 <div className="mt-3 font-display text-2xl font-black text-foreground">
-                  ₹{monthlySavings.toLocaleString("en-IN")}
+                  ~₹{monthlySavings.toLocaleString("en-IN")}
                 </div>
                 <div className="mt-1 text-xs text-muted-foreground">
-                  Annual: <strong>₹{annualSavings.toLocaleString("en-IN")} / year</strong>
+                  Approx. Annual: <strong>₹{annualSavings.toLocaleString("en-IN")} / year</strong>
                 </div>
               </div>
 
               <div className="rounded-lg border border-border bg-surface p-5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Simple Payback
+                    Approx. Payback Period
                   </span>
                   <Zap className="h-4 w-4 text-brand" />
                 </div>
                 <div className="mt-3 font-display text-2xl font-black text-foreground">
-                  {paybackYears} <span className="text-sm font-normal text-muted-foreground">Years</span>
+                  ~{paybackYears} <span className="text-sm font-normal text-muted-foreground">Years</span>
                 </div>
                 <div className="mt-1 text-xs text-brand font-semibold">
-                  Free power for next 20+ years
+                  Clean energy for decades
                 </div>
               </div>
             </div>
@@ -360,70 +271,44 @@ function CalculatorPage() {
             {/* Investment & Subsidy Breakdown Table */}
             <div className="rounded-lg border border-border bg-surface p-6 shadow-sm">
               <h3 className="font-display text-base font-bold pb-3 border-b border-border">
-                Financial Breakdown
+                Approx. Financial Breakdown
               </h3>
 
               <div className="mt-4 space-y-3 text-sm">
                 <div className="flex items-center justify-between text-muted-foreground">
-                  <span>Gross Benchmark System Cost:</span>
+                  <span>Approx. Gross System Cost:</span>
                   <span className="font-semibold text-foreground">
-                    ₹{grossSystemCost.toLocaleString("en-IN")}
+                    ~₹{grossSystemCost.toLocaleString("en-IN")}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between text-brand font-medium">
                   <span className="flex items-center gap-1.5">
-                    <span>Government Subsidy (PM Surya Ghar):</span>
+                    <span>Approx. Govt. Subsidy (PM Surya Ghar):</span>
                     <HelpCircle className="h-3.5 w-3.5" />
                   </span>
                   <span>- ₹{subsidy.toLocaleString("en-IN")}</span>
                 </div>
 
                 <div className="border-t border-border pt-3 flex items-center justify-between text-base font-bold">
-                  <span>Estimated Net Investment:</span>
+                  <span>Approx. Net Investment:</span>
                   <span className="font-display text-xl font-black text-brand">
-                    ₹{netCost.toLocaleString("en-IN")}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
-                  <span>Estimated 25-Year Lifetime Gain:</span>
-                  <span className="font-semibold text-brand">
-                    +₹{lifetimeSavings.toLocaleString("en-IN")}
+                    ~₹{netCost.toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Environmental Impact Widget */}
-            <div className="flex items-center justify-between rounded-lg bg-brand-soft border border-brand/20 p-4 text-brand-deep">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-brand-foreground">
-                  <Leaf className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider">
-                    Green Environmental Impact
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    Offsets <strong>{co2OffsetTons} Tons CO₂/yr</strong> • Equivalent to planting{" "}
-                    <strong>{treesEquivalent} trees</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct Lead Handoff CTA */}
-            <button
-              type="button"
-              onClick={handleBookSurvey}
+            {/* Direct Call CTA */}
+            <a
+              href="tel:+919601063448"
               className="group flex w-full items-center justify-center gap-2 rounded-full btn-shade-brand py-4 text-xs font-bold uppercase tracking-wider text-brand-foreground shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-brand/30 active:scale-95 cursor-pointer"
             >
-              <span>Lock in This Estimate — Book Free Survey</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+              <Phone className="h-4 w-4" />
+              <span>Call now for exact price</span>
+            </a>
             <p className="text-center text-[11px] text-muted-foreground">
-              Direct transfer of your calculation numbers to our survey booking team. Zero obligation.
+              Speak directly with our solar team on +91 96010 63448 for an exact quotation.
             </p>
           </div>
         </div>

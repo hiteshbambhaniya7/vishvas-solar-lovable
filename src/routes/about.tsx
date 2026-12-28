@@ -7,7 +7,9 @@ import {
   Users,
   ArrowRight,
   TrendingUp,
-  Clock,
+  Eye,
+  Target,
+  Compass,
 } from "lucide-react";
 
 import { Navbar } from "@/components/Navbar";
@@ -24,17 +26,17 @@ import team3 from "@/assets/team-3.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Solario Solar Energy Solutions" },
+      { title: "About Us — Vishwas Green Energy Pvt. Ltd. (Vishwas Solar)" },
       {
         name: "description",
         content:
-          "Learn about Solario's mission, engineering heritage, certified installation teams, and commitment to delivering reliable, cost-effective solar power systems.",
+          "At Vishwas Green Energy Pvt. Ltd. (Vishwas Solar), trust is the foundation of every successful relationship. Clean Energy - Green Future - Better Tomorrow.",
       },
-      { property: "og:title", content: "About Us — Solario Solar Energy Solutions" },
+      { property: "og:title", content: "About Us — Vishwas Green Energy Pvt. Ltd. (Vishwas Solar)" },
       {
         property: "og:description",
         content:
-          "Pioneering clean energy transitions with over 18.5 MW installed solar capacity, certified engineers, and 25-year performance warranties.",
+          "Powering a sustainable future through trust, innovation and renewable energy. 110 kW+ installed solar capacity.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -42,31 +44,27 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const milestones = [
+const visionMissionGoal = [
   {
-    year: "2018",
-    title: "Foundation & Inception",
-    description: "Started with a focused mission: simplify solar adoption for residential homeowners.",
+    icon: Eye,
+    label: "Our Vision",
+    title: "A Greener, Sustainable Future",
+    description:
+      "To create a greener and more sustainable future by harnessing the power of the sun, reducing environmental impact and adding value to human lives through innovative renewable energy solutions.",
   },
   {
-    year: "2020",
-    title: "100th Rooftop Milestone",
-    description: "Expanded our certified crew across the state, achieving 100 on-grid installations.",
+    icon: Compass,
+    label: "Our Mission",
+    title: "Clean & Affordable Energy for All",
+    description:
+      "To reach more people, empower communities with clean and affordable energy, and accelerate the transition towards a sustainable, energy-independent society.",
   },
   {
-    year: "2022",
-    title: "C&I Megawatt Scale",
-    description: "Commissioned our first multi-megawatt industrial solar park and factory setups.",
-  },
-  {
-    year: "2024",
-    title: "National Subsidy Partner",
-    description: "Empanelled under PM Surya Ghar Muft Bijli Yojana, accelerating subsidy delivery.",
-  },
-  {
-    year: "Present",
-    title: "18.5+ MW & Smart O&M",
-    description: "Integrating smart telemetry and drone thermography for peak operational efficiency.",
+    icon: Target,
+    label: "Our Goal",
+    title: "Trusted Renewable Energy Leader",
+    description:
+      "To become one of the largest and most trusted manufacturers in the renewable energy sector, delivering innovative technologies and sustainable energy solutions that make a difference worldwide.",
   },
 ];
 
@@ -156,9 +154,9 @@ function AboutPage() {
               {/* Right Column: Paragraph + White Pill Button */}
               <div className="lg:col-span-5 flex flex-col justify-end space-y-6">
                 <p className="text-sm sm:text-base leading-relaxed text-white/90 font-normal max-w-md">
-                  At Vishvas Green Energy, we bridge cutting-edge photovoltaic engineering with turnkey execution.
-                  From residential homes to megawatt-scale industrial complexes, we empower consumers to
-                  generate clean, abundant solar power.
+                  At Vishwas Green Energy Pvt. Ltd. (Vishwas Solar), we believe that trust is the
+                  foundation of every successful relationship and the driving force behind every
+                  successful business.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -185,10 +183,10 @@ function AboutPage() {
       {/* Impact Stats Strip */}
       <section className="border-b border-border bg-surface py-12">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             <div className="border-l-2 border-brand pl-4">
               <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                18.5+ <span className="text-brand">MW</span>
+                110 <span className="text-brand">kW</span>
               </div>
               <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Installed Capacity
@@ -196,18 +194,10 @@ function AboutPage() {
             </div>
             <div className="border-l-2 border-brand pl-4">
               <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                500+
+                ₹5 <span className="text-brand">Lakh</span>
               </div>
               <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Turnkey Installations
-              </div>
-            </div>
-            <div className="border-l-2 border-brand pl-4">
-              <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                ₹14.2+ <span className="text-brand">Cr</span>
-              </div>
-              <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Customer Savings
+                Customer Saving
               </div>
             </div>
             <div className="border-l-2 border-brand pl-4">
@@ -316,52 +306,95 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Execution Roadmap / Milestones */}
+      {/* Our Journey, Vision, Mission & Goal (Replaced Timeline) */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="text-center">
           <SectionLabel>Our Journey</SectionLabel>
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Milestones in <span className="text-brand">Clean Energy</span>
+            Vision, Mission &amp; <span className="text-brand">Goal</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground">
-            From humble beginnings to an industry leader in solar EPC engineering across India.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Our journey began with a simple yet powerful idea: harness the unlimited power of the
+            Sun to empower society. With three directors united by a common belief, we established
+            Vishwas Green Energy Pvt. Ltd. to make renewable energy accessible, dependable and
+            beneficial to society.
           </p>
         </div>
 
-        <div className="mt-16 relative">
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-border" />
-          <div className="space-y-8 lg:space-y-12">
-            {milestones.map((m, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <div
-                  key={m.year}
-                  className={`relative flex flex-col lg:flex-row items-center ${
-                    isEven ? "lg:flex-row-reverse" : ""
-                  }`}
-                >
-                  <div className="w-full lg:w-1/2 p-2">
-                    <div
-                      className={`rounded-lg border border-border bg-surface p-6 shadow-sm transition-all hover:border-brand/40 ${
-                        isEven ? "lg:ml-8" : "lg:mr-8"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="font-display text-xl font-black text-brand">{m.year}</span>
-                        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
-                        <h3 className="font-display text-base font-bold">{m.title}</h3>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                        {m.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 h-8 w-8 items-center justify-center rounded-full bg-brand text-brand-foreground shadow">
-                    <Clock className="h-4 w-4" />
-                  </div>
-                </div>
-              );
-            })}
+        {/* Vision / Mission / Goal Cards */}
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {visionMissionGoal.map(({ icon: Icon, label, title, description }) => (
+            <div
+              key={label}
+              className="rounded-lg border border-border bg-surface p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand/50 hover:shadow-md"
+            >
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft text-brand-deep">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider text-brand">
+                  {label}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{description}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Why VISHWAS, Philosophy & Our Promise */}
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-lg border border-border bg-surface p-7 shadow-sm">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand">
+              Why the Name VISHWAS?
+            </span>
+            <h3 className="mt-2 font-display text-xl font-bold">
+              It Is Not Just Our Name; It Is Our Promise.
+            </h3>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              The name Vishwas means Trust, and it represents the very foundation of our company. We
+              firmly believe that trust is the most valuable element in building a successful and
+              sustainable business.
+            </p>
+            <div className="mt-5 border-t border-border pt-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand">
+                Our Philosophy – Service Comes First
+              </span>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                At Vishwas Solar, installing a solar system is just the beginning of a long-term
+                relationship. Exceptional after-sales service and customer satisfaction are just as
+                important as product quality.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-lg bg-gradient-to-br from-navy-dark via-navy to-green-dark p-7 text-white shadow-lg">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-soft">
+                Our Promise
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-black">
+                Clean Energy. Green Future. Better Tomorrow.
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm font-medium text-white/90">
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                  <span>Trust in Every Product.</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                  <span>Commitment in Every Service.</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                  <span>Sustainability in Every Step.</span>
+                </li>
+              </ul>
+            </div>
+            <p className="mt-6 border-t border-white/15 pt-4 text-xs text-white/80">
+              We are committed to providing trusted products, transparent dealings and dependable
+              services to every customer.
+            </p>
           </div>
         </div>
       </section>
@@ -387,7 +420,7 @@ function AboutPage() {
                 <div className="relative h-72 w-full overflow-hidden rounded-t-lg">
                   <img
                     src={img}
-                    alt={`${name}, ${role} at Solario`}
+                    alt={`${name}, ${role} at Vishwas Solar`}
                     width={640}
                     height={768}
                     loading="lazy"

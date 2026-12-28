@@ -74,21 +74,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vishvas Green Energy — Solar Power Systems & EPC Solutions" },
+      { title: "Vishwas Green Energy Pvt. Ltd. — Vishwas Solar" },
       {
         name: "description",
         content:
-          "Vishvas Green Energy delivers high-efficiency rooftop solar installations, commercial EPC, solar thermal systems, and maintenance.",
+          "Vishwas Green Energy Pvt. Ltd. (Vishwas Solar) delivers high-efficiency rooftop solar installations, commercial & residential solar solutions, and maintenance.",
       },
-      { name: "author", content: "Vishvas Green Energy" },
+      { name: "author", content: "Vishwas Green Energy Pvt. Ltd." },
       {
         property: "og:title",
-        content: "Vishvas Green Energy — Solar Power Systems & EPC Solutions",
+        content: "Vishwas Green Energy Pvt. Ltd. — Vishwas Solar",
       },
       {
         property: "og:description",
         content:
-          "Vishvas Green Energy delivers high-efficiency rooftop solar installations, commercial EPC, solar thermal systems, and maintenance.",
+          "Clean Energy - Green Future - Better Tomorrow. High-efficiency rooftop solar installations, commercial & residential solar solutions, and maintenance.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

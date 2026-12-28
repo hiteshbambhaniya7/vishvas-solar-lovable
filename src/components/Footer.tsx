@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Phone, Mail, Globe, Instagram, Facebook } from "lucide-react";
 
 export function Footer() {
   return (
@@ -28,21 +28,24 @@ export function Footer() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <div className="flex items-center justify-center">
+        <div className="flex flex-col items-center justify-center text-center">
           <Link
             to="/"
             className="inline-flex items-center transition-transform hover:scale-105"
           >
             <img
               src="/logo.png"
-              alt="Vishvas Green Energy"
+              alt="Vishwas Green Energy Pvt. Ltd."
               className="h-20 sm:h-28 w-auto object-contain"
             />
           </Link>
+          <p className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-green">
+            Clean Energy - Green Future - Better Tomorrow
+          </p>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-[11px] uppercase tracking-[0.12em] text-navy/80 font-semibold">
-          {["Photovoltaic Systems", "Solar Thermal", "Energy Consulting", "Battery Storage"].map(
+          {["Solar Panel", "Commercial", "Residential", "Maintenance"].map(
             (item) => (
               <span key={item} className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-green" aria-hidden="true" />
@@ -74,15 +77,19 @@ export function Footer() {
 
         <div className="mt-8 flex items-center justify-center gap-3">
           {[
-            { Icon: Facebook, label: "Facebook" },
-            { Icon: Twitter, label: "Twitter" },
-            { Icon: Instagram, label: "Instagram" },
-            { Icon: Linkedin, label: "LinkedIn" },
-          ].map(({ Icon, label }) => (
+            { Icon: Phone, label: "Call +919601063448", href: "tel:+919601063448" },
+            { Icon: Mail, label: "Email vishwasgreensolar@gmail.com", href: "mailto:vishwasgreensolar@gmail.com" },
+            { Icon: Globe, label: "vishwasgreenenergy.com", href: "https://vishwasgreenenergy.com" },
+            { Icon: Instagram, label: "Instagram", href: "#" },
+            { Icon: Facebook, label: "Facebook", href: "#" },
+          ].map(({ Icon, label, href }) => (
             <a
               key={label}
-              href="#"
+              href={href}
               aria-label={label}
+              title={label}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="flex h-10 w-10 items-center justify-center rounded-md bg-navy/10 text-navy transition-all duration-200 hover:bg-green hover:text-white shadow-sm"
             >
               <Icon className="h-4 w-4" />
@@ -91,21 +98,17 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-navy/70 font-medium">
-          <a href="#" className="hover:text-navy transition-colors">
+          <Link to="/terms" className="hover:text-navy transition-colors">
             Terms &amp; Conditions
-          </a>
+          </Link>
           <span className="text-navy/30">|</span>
-          <a href="#" className="hover:text-navy transition-colors">
+          <Link to="/privacy" className="hover:text-navy transition-colors">
             Privacy Policy
-          </a>
-          <span className="text-navy/30">|</span>
-          <a href="#" className="hover:text-navy transition-colors">
-            Disclosures
-          </a>
+          </Link>
         </div>
 
         <p className="mt-3 text-center text-xs text-navy/70 font-medium">
-          © {new Date().getFullYear()} Vishvas Green Energy. All Rights Reserved.
+          © {new Date().getFullYear()} Vishwas Green Energy Pvt. Ltd. (Vishwas Solar). All Rights Reserved.
         </p>
       </div>
     </footer>

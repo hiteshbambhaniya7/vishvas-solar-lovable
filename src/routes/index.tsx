@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, useRef } from "react";
 import {
   Phone,
   Leaf,
   Recycle,
   Globe2,
   Play,
+  Pause,
+  Volume2,
+  VolumeX,
   CheckCircle2,
   ArrowUpRight,
 } from "lucide-react";
@@ -31,17 +35,17 @@ import project3 from "@/assets/project-3.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vishvas Green Energy — Solar Power Systems for Home & Business" },
+      { title: "Vishwas Green Energy Pvt. Ltd. — Vishwas Solar" },
       {
         name: "description",
         content:
-          "Vishvas Green Energy designs and installs photovoltaic and solar thermal systems. Clean, renewable energy with free consultation and cost-cutting financing options.",
+          "Vishwas Green Energy Pvt. Ltd. (Vishwas Solar) — Clean Energy, Green Future, Better Tomorrow. Trusted solar panel installations for residential and commercial needs.",
       },
-      { property: "og:title", content: "Vishvas Green Energy — Solar Power Systems for Home & Business" },
+      { property: "og:title", content: "Vishwas Green Energy Pvt. Ltd. — Vishwas Solar" },
       {
         property: "og:description",
         content:
-          "Harness clean energy with Vishvas Green Energy: photovoltaic panels, solar thermal systems, and certified installation partners.",
+          "Powering a sustainable future through trust, innovation and renewable energy. Clean Energy - Green Future - Better Tomorrow.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,7 +73,7 @@ const featureCards = [
   },
 ];
 
-const tabs = ["Solar Panel", "Turbines", "Hydropower", "Commercial", "Residential"];
+const tabs = ["Solar Panel", "Commercial", "Residential", "Maintenance"];
 
 const team = [
   { img: team1, name: "Jacob Jones", role: "Lead Installer" },
@@ -92,11 +96,35 @@ function SectionLabel({ children }: { children: string }) {
 }
 
 function Index() {
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isVideoPaused, setIsVideoPaused] = useState(false);
+  const [isVideoMuted, setIsVideoMuted] = useState(false);
+  const showcaseVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleVideoPlay = () => {
+    const vid = showcaseVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
+      setIsVideoPaused(false);
+    } else {
+      vid.pause();
+      setIsVideoPaused(true);
+    }
+  };
+
+  const toggleVideoMute = () => {
+    const vid = showcaseVideoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsVideoMuted(vid.muted);
+  };
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       {/* Hero */}
       <section className="relative overflow-hidden bg-background">
-        {/* Full-bleed background split into 2 separate images for left (sky) and right (house) */}
+        {/* Full-bleed background split into left (sky) and right (video) */}
         <div className="absolute inset-0 z-0 flex flex-col lg:flex-row">
           {/* Left sky background image */}
           <div className="relative h-full w-full lg:w-1/2">
@@ -129,13 +157,16 @@ function Index() {
                 <br />
                 Power
               </h1>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground font-medium">
-                Renewable energy is the future of our planet. We design, install and maintain solar
-                systems that unlock the full power of the sun for your home, and put your energy
-                bill back in your control.
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-brand">
+                Clean Energy - Green Future - Better Tomorrow
+              </p>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground font-medium">
+                Powering a sustainable future through trust, innovation and renewable energy. We
+                design, install and maintain solar systems that unlock the power of the sun for your
+                home and business.
               </p>
               <a
-                href="tel:+91258789457"
+                href="tel:+919601063448"
                 className="group mt-8 inline-flex items-center gap-4 rounded-full btn-shade-brand p-2 pr-6 sm:w-fit cursor-pointer shadow-lg shadow-brand/25 transition-all duration-300 hover:scale-[1.03] hover:shadow-xl hover:shadow-brand/40 active:scale-95"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
@@ -146,7 +177,7 @@ function Index() {
                     Have Questions? Call Us
                   </span>
                   <span className="block text-base font-bold text-brand-foreground tracking-wide">
-                    +91 258 789 457
+                    +91 96010 63448
                   </span>
                 </span>
               </a>
@@ -222,22 +253,70 @@ function Index() {
           ))}
         </div>
 
-        <div className="relative mt-6 overflow-hidden rounded-lg">
-          <img
-            src={videoHouse}
-            alt="Modern home with rooftop solar panels lit at dusk"
-            width={1280}
-            height={720}
-            loading="lazy"
-            className="h-[340px] w-full object-cover"
-          />
-          <button
-            type="button"
-            className="group absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface/95 backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white active:scale-95 cursor-pointer ring-4 ring-white/30"
-            aria-label="Play project video"
-          >
-            <Play className="h-6 w-6 fill-brand-deep text-brand-deep transition-transform duration-300 group-hover:scale-110" />
-          </button>
+        <div className="relative mt-6 overflow-hidden rounded-lg bg-black">
+          {isVideoPlaying ? (
+            <>
+              <video
+                ref={showcaseVideoRef}
+                src="/vishwas-solar.mp4"
+                poster={videoHouse}
+                autoPlay
+                playsInline
+                onClick={toggleVideoPlay}
+                onEnded={() => setIsVideoPaused(true)}
+                className="h-[420px] sm:h-[540px] lg:h-[600px] w-full object-cover cursor-pointer"
+              />
+              {/* Compact floating controls */}
+              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-md px-3 py-1.5 text-white border border-white/15 shadow-lg">
+                <button
+                  type="button"
+                  onClick={toggleVideoPlay}
+                  aria-label={isVideoPaused ? "Play video" : "Pause video"}
+                  className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  {isVideoPaused ? (
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5 fill-current" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleVideoMute}
+                  aria-label={isVideoMuted ? "Unmute video" : "Mute video"}
+                  className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/20 transition-colors cursor-pointer"
+                >
+                  {isVideoMuted ? (
+                    <VolumeX className="h-3.5 w-3.5" />
+                  ) : (
+                    <Volume2 className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <img
+                src={videoHouse}
+                alt="Vishwas Solar project showcase"
+                width={1280}
+                height={720}
+                loading="lazy"
+                className="h-[420px] sm:h-[540px] lg:h-[600px] w-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setIsVideoPlaying(true);
+                  setIsVideoPaused(false);
+                }}
+                className="group absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface/95 backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-white active:scale-95 cursor-pointer ring-4 ring-white/30"
+                aria-label="Play Vishwas Solar video"
+              >
+                <Play className="h-6 w-6 fill-brand-deep text-brand-deep transition-transform duration-300 group-hover:scale-110" />
+              </button>
+            </>
+          )}
         </div>
       </section>
 
@@ -361,7 +440,7 @@ function Index() {
             <figure key={name} className="relative overflow-hidden rounded-lg bg-surface shadow-sm">
               <img
                 src={img}
-                alt={`${name}, ${role} at Solario`}
+                alt={`${name}, ${role} at Vishwas Solar`}
                 width={640}
                 height={768}
                 loading="lazy"
@@ -413,11 +492,11 @@ function Index() {
       {/* Trust / CTA */}
       <section id="contact" className="mx-auto max-w-6xl px-6 py-20 text-center">
         <h2 className="font-display text-3xl font-extrabold tracking-tight">
-          Over 100+ <span className="text-brand">Company</span> Trust Us
+          Clean Energy. <span className="text-brand">Green Future.</span> Better Tomorrow.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Homeowners, factories and municipalities rely on Solario to plan, install and maintain
-          their renewable energy systems.
+          Families, businesses and communities rely on Vishwas Green Energy Pvt. Ltd. (Vishwas
+          Solar) for trusted products, transparent dealings and dependable solar services.
         </p>
         <Link
           to="/contact"

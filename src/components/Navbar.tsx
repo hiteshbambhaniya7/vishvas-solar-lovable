@@ -194,9 +194,9 @@ export function Navbar({
 
               {/* Icon-Only Vibrating Phone Call Button */}
               <a
-                href="tel:+91258789457"
-                aria-label="Call Us: +91 258 789 457"
-                title="Call +91 258 789 457"
+                href="tel:+919601063448"
+                aria-label="Call Us: +91 96010 63448"
+                title="Call +91 96010 63448"
                 className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-navy text-white shadow-md transition-all duration-300 hover:scale-110 active:scale-95"
               >
                 <Phone className="h-5 w-5 text-amber-400 animate-phone-ring" />
