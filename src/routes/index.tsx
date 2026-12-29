@@ -19,7 +19,7 @@ import { SavingsCtaSection } from "@/components/SavingsCtaSection";
 import { BrandsSection } from "@/components/BrandsSection";
 
 import heroLeft from "@/assets/hero-left.jpg";
-import heroRight from "@/assets/hero-right.jpg";
+import heroRight from "@/assets/solar-rooftop-3.jpeg";
 import whySolar from "@/assets/why-solar.jpg";
 import videoHouse from "@/assets/video-house.jpg";
 import photovoltaic from "@/assets/photovoltaic.jpg";
@@ -138,7 +138,7 @@ function Index() {
           <div className="hidden lg:block relative h-full w-1/2">
             <img
               src={heroRight}
-              alt="Modern home powered by rooftop solar panels"
+              alt="Rooftop solar panel installation overlooking a sunlit city skyline"
               className="h-full w-full object-cover object-center"
             />
           </div>
@@ -188,7 +188,7 @@ function Index() {
               <div className="overflow-hidden rounded-2xl shadow-lg border border-white/60">
                 <img
                   src={heroRight}
-                  alt="Modern home powered by rooftop solar panels"
+                  alt="Rooftop solar panel installation overlooking a sunlit city skyline"
                   className="w-full h-auto max-h-[360px] sm:max-h-[450px] object-cover object-center"
                 />
               </div>
