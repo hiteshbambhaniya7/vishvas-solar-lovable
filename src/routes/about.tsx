@@ -17,7 +17,6 @@ import { Footer } from "@/components/Footer";
 import { SectionLabel } from "@/components/SectionLabel";
 
 import whySolar from "@/assets/why-solar.jpg";
-import services from "@/assets/services.jpg";
 import heroAbout from "@/assets/hero-about.jpg";
 import team1 from "@/assets/team-1.jpg";
 import team2 from "@/assets/team-2.jpg";
@@ -73,25 +72,25 @@ const values = [
     icon: ShieldCheck,
     title: "Engineering Precision",
     description:
-      "Every array is modeled using 3D shadow mapping and wind-load calculations to ensure 25+ years of trouble-free generation.",
+      "Every solar array is engineered with proper shadow analysis and wind-load tested mounting structures for 25+ years of reliable generation.",
   },
   {
     icon: Award,
     title: "Uncompromising Quality",
     description:
-      "We source exclusively from Tier-1 BloombergNEF rated manufacturers and European micro-inverters for highest yield.",
+      "We partner with trusted, MNRE & ALMM-approved Tier-1 brands including Waaree, Adani Solar, Polycab, and Exwatt for maximum efficiency.",
   },
   {
     icon: TrendingUp,
     title: "Transparent Economics",
     description:
-      "No hidden costs or vague estimations. We provide exact payback forecasts, subsidy calculations, and net-metering assistance.",
+      "No hidden costs or vague estimations. We provide clear payback forecasts, PM Surya Ghar subsidy guidance, and end-to-end net-metering.",
   },
   {
     icon: Users,
-    title: "Lifetime Client Care",
+    title: "Service Comes First",
     description:
-      "Our dedicated O&M engineers monitor live telemetry 24/7 to guarantee your system operates at peak performance ratio.",
+      "Installation is only the beginning. Our dedicated support and O&M team ensures prompt after-sales care and peak system performance.",
   },
 ];
 
@@ -186,7 +185,7 @@ function AboutPage() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             <div className="border-l-2 border-brand pl-4">
               <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                110 <span className="text-brand">kW</span>
+                110 <span className="text-brand">kW+</span>
               </div>
               <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Installed Capacity
@@ -194,18 +193,18 @@ function AboutPage() {
             </div>
             <div className="border-l-2 border-brand pl-4">
               <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                ₹5 <span className="text-brand">Lakh</span>
+                ₹5 <span className="text-brand">Lakh+</span>
               </div>
               <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Customer Saving
+                Customer Savings
               </div>
             </div>
             <div className="border-l-2 border-brand pl-4">
               <div className="font-display text-3xl font-black text-foreground sm:text-4xl">
-                22.5k <span className="text-brand">Tons</span>
+                140+ <span className="text-brand">Tons</span>
               </div>
               <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                CO₂ Offset To Date
+                Annual CO₂ Offset
               </div>
             </div>
           </div>
@@ -218,18 +217,19 @@ function AboutPage() {
           <div>
             <SectionLabel>Our Story</SectionLabel>
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Engineered for <span className="text-brand">Longevity</span> &amp; Maximum Yield
+              Built on <span className="text-brand">Trust</span>, Engineered for Longevity
             </h2>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              Founded by passionate clean tech engineers, Solario was created to eliminate the
-              friction, confusing jargon, and poor workmanship often found in the solar industry.
-              We believe a solar installation is a 25-year financial asset, and every component
-              must be designed to withstand extreme weather while delivering optimal generation.
+              Vishwas Green Energy Pvt. Ltd. (Vishwas Solar) was founded to bring transparency,
+              dependable engineering, and genuine long-term value to India&apos;s solar transition.
+              We believe a rooftop solar plant is a 25-year financial and environmental asset, and
+              every installation deserves certified workmanship and Tier-1 components.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              From our digital 3D shadow analysis to dedicated DISCOM net-metering liaisoning, our
-              in-house teams handle every single step. You receive a fully commissioned,
-              grid-synchronized power plant with continuous monitoring on your smartphone.
+              From your initial site survey and custom system design to DISCOM net-metering
+              approvals and PM Surya Ghar subsidy assistance, our in-house team manages every stage
+              end to end—delivering a grid-synchronized solar power plant backed by responsive
+              after-sales service.
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-4">

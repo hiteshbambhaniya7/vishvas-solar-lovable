@@ -84,15 +84,15 @@ export function Navbar({
               />
             </Link>
 
-            {/* Middle Group: Home, About Us, Services (Centered on Screen with reduced padding) */}
-            <nav className="hidden md:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2 bg-slate-100/90 dark:bg-secondary/80 p-1 rounded-full border border-black/[0.04] shadow-xs backdrop-blur-md z-10">
+            {/* Middle Group: Home, About Us, Services (Centered on Screen) */}
+            <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2 bg-slate-100/90 dark:bg-secondary/80 p-1.5 rounded-full border border-black/[0.04] shadow-xs backdrop-blur-md z-10">
               {middleNavItems.map((item) => {
                 const isActive = activePath === item.to;
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`relative rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition-all duration-300 ${
+                    className={`relative rounded-full px-5 py-2 text-[13px] font-bold uppercase tracking-wider transition-all duration-300 ${
                       isActive
                         ? "text-brand"
                         : "text-muted-foreground hover:text-foreground hover:bg-slate-200/50"
@@ -108,19 +108,19 @@ export function Navbar({
             </nav>
 
             {/* Right Group: Round Icon-Only Buttons for Calculator & Contact Us */}
-            <div className="flex items-center gap-2 sm:gap-2.5 z-10">
+            <div className="flex items-center gap-2.5 sm:gap-3 z-10">
               {/* Round Solar Calculator Icon Button */}
               <Link
                 to="/calculator"
                 title="Solar Calculator"
                 aria-label="Solar Calculator"
-                className={`group hidden sm:flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition-all duration-300 active:scale-90 ${
+                className={`group hidden sm:flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full transition-all duration-300 active:scale-90 ${
                   activePath === "/calculator"
                     ? "bg-amber-500 text-white shadow-sm ring-2 ring-amber-300/60"
                     : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 hover:bg-amber-500 hover:text-white border border-amber-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5"
                 }`}
               >
-                <Calculator className="h-4 w-4 group-hover:rotate-12 transition-transform duration-300" />
+                <Calculator className="h-5 w-5 group-hover:rotate-12 transition-transform duration-300" />
               </Link>
 
               {/* Round Contact Us Icon Button */}
@@ -128,11 +128,11 @@ export function Navbar({
                 to={ctaTo}
                 title="Contact Us"
                 aria-label="Contact Us"
-                className={`group hidden sm:flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition-all duration-300 active:scale-90 bg-brand text-brand-foreground shadow-xs hover:bg-green-dark hover:shadow-md hover:-translate-y-0.5 ${
+                className={`group hidden sm:flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full transition-all duration-300 active:scale-90 bg-brand text-brand-foreground shadow-xs hover:bg-green-dark hover:shadow-md hover:-translate-y-0.5 ${
                   activePath === ctaTo ? "ring-2 ring-brand/50" : ""
                 }`}
               >
-                <Phone className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
+                <Phone className="h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
               </Link>
 
               {/* Mobile Menu Toggle */}
