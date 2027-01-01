@@ -19,21 +19,26 @@ import { SectionLabel } from "@/components/SectionLabel";
 import videoHouse from "@/assets/video-house.jpg";
 
 interface ContactSearchParams {
-  type?: string;
-  bill?: string;
-  size?: string;
-  savings?: string;
-  cost?: string;
+  type?: string | undefined;
+  bill?: string | undefined;
+  size?: string | undefined;
+  savings?: string | undefined;
+  cost?: string | undefined;
+}
+
+interface FormErrors {
+  fullName?: string;
+  phone?: string;
 }
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): ContactSearchParams => {
     return {
-      type: search?.type ? String(search.type) : undefined,
-      bill: search?.bill ? String(search.bill) : undefined,
-      size: search?.size ? String(search.size) : undefined,
-      savings: search?.savings ? String(search.savings) : undefined,
-      cost: search?.cost ? String(search.cost) : undefined,
+      type: search?.["type"] ? String(search["type"]) : undefined,
+      bill: search?.["bill"] ? String(search["bill"]) : undefined,
+      size: search?.["size"] ? String(search["size"]) : undefined,
+      savings: search?.["savings"] ? String(search["savings"]) : undefined,
+      cost: search?.["cost"] ? String(search["cost"]) : undefined,
     };
   },
   head: () => ({
@@ -64,8 +69,6 @@ function ContactPage() {
 
   const nameId = useId();
   const phoneId = useId();
-  const emailId = useId();
-  const cityId = useId();
   const typeId = useId();
   const sizeId = useId();
   const messageId = useId();
@@ -79,9 +82,9 @@ function ContactPage() {
       });
       setUrlParams(parsed);
 
-      const effSize = searchParams.size || parsed.size;
-      const effSavings = searchParams.savings || parsed.savings;
-      const effType = searchParams.type || parsed.type;
+      const effSize = searchParams.size || parsed["size"];
+      const effSavings = searchParams.savings || parsed["savings"];
+      const effType = searchParams.type || parsed["type"];
 
       if (effSize || effSavings) {
         setFormData((prev) => ({
@@ -96,16 +99,14 @@ function ContactPage() {
     }
   }, [searchParams.size, searchParams.savings, searchParams.type]);
 
-  const effectiveSize = searchParams.size || urlParams.size;
-  const effectiveSavings = searchParams.savings || urlParams.savings;
-  const effectiveType = searchParams.type || urlParams.type;
+  const effectiveSize = searchParams.size || urlParams["size"];
+  const effectiveSavings = searchParams.savings || urlParams["savings"];
+  const effectiveType = searchParams.type || urlParams["type"];
 
   // Form State
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    email: "",
-    city: "",
     propertyType: searchParams.type === "commercial" ? "commercial" : "residential",
     systemSize: searchParams.size ? `${searchParams.size} kW` : "",
     message: searchParams.savings
@@ -113,14 +114,14 @@ function ContactPage() {
       : "",
   });
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
 
   // Validation
   const validate = () => {
-    const newErrors: Record<string, string> = {};
+    const newErrors: FormErrors = {};
 
     if (!formData.fullName.trim() || formData.fullName.trim().length < 2) {
       newErrors.fullName = "Please enter your full name (at least 2 characters).";
@@ -155,8 +156,6 @@ function ContactPage() {
     setFormData({
       fullName: "",
       phone: "",
-      email: "",
-      city: "",
       propertyType: "residential",
       systemSize: "",
       message: "",
@@ -276,13 +275,9 @@ function ContactPage() {
                     <span className="text-muted-foreground">Booking Reference:</span>
                     <span className="font-bold text-foreground font-mono">{referenceId}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-border">
+                  <div className="flex justify-between py-1">
                     <span className="text-muted-foreground">Phone Number:</span>
                     <span className="font-bold text-foreground">{formData.phone}</span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">City:</span>
-                    <span className="font-bold text-foreground">{formData.city}</span>
                   </div>
                 </div>
 
@@ -337,7 +332,7 @@ function ContactPage() {
                     )}
                   </div>
 
-                  {/* Phone & Email Row */}
+                  {/* Phone & Property Type Row */}
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
@@ -364,67 +359,6 @@ function ContactPage() {
                         <p id="phone-error" className="mt-1 text-xs text-destructive flex items-center gap-1">
                           <AlertCircle className="h-3.5 w-3.5" />
                           <span>{errors.phone}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor={emailId}
-                        className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1.5"
-                      >
-                        Email Address (Optional)
-                      </label>
-                      <input
-                        id={emailId}
-                        type="email"
-                        placeholder="name@example.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? "email-error" : undefined}
-                        className={`w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors ${
-                          errors.email
-                            ? "border-destructive bg-destructive/5"
-                            : "border-border bg-background focus:border-brand"
-                        }`}
-                      />
-                      {errors.email && (
-                        <p id="email-error" className="mt-1 text-xs text-destructive flex items-center gap-1">
-                          <AlertCircle className="h-3.5 w-3.5" />
-                          <span>{errors.email}</span>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* City & Property Type */}
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor={cityId}
-                        className="block text-xs font-bold uppercase tracking-wider text-foreground mb-1.5"
-                      >
-                        City / District (Optional)
-                      </label>
-                      <input
-                        id={cityId}
-                        type="text"
-                        placeholder="e.g. Ahmedabad, Gujarat"
-                        value={formData.city}
-                        onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        aria-invalid={Boolean(errors.city)}
-                        aria-describedby={errors.city ? "city-error" : undefined}
-                        className={`w-full rounded-lg border px-4 py-3 text-sm outline-none transition-colors ${
-                          errors.city
-                            ? "border-destructive bg-destructive/5"
-                            : "border-border bg-background focus:border-brand"
-                        }`}
-                      />
-                      {errors.city && (
-                        <p id="city-error" className="mt-1 text-xs text-destructive flex items-center gap-1">
-                          <AlertCircle className="h-3.5 w-3.5" />
-                          <span>{errors.city}</span>
                         </p>
                       )}
                     </div>

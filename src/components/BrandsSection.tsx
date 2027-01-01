@@ -4,7 +4,8 @@ interface Brand {
   id: string;
   name: string;
   subtitle?: string;
-  logo: React.ReactNode;
+  logoSrc: string;
+  logoAlt: string;
 }
 
 const brands: Brand[] = [
@@ -12,54 +13,29 @@ const brands: Brand[] = [
     id: "waaree",
     name: "WAAREE",
     subtitle: "One With The Sun",
-    logo: (
-      <svg className="h-10 sm:h-12 w-auto fill-current" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="18" cy="20" r="10" stroke="#0B2D5C" strokeWidth="3" fill="none" />
-        <path d="M18 10 L18 30 M10 20 L26 20 M12 14 L24 26 M12 26 L24 14" stroke="#F2B705" strokeWidth="2" strokeLinecap="round" />
-        <text x="36" y="25" fontFamily="sans-serif" fontWeight="900" fontSize="16" letterSpacing="1.5" fill="currentColor">WAAREE</text>
-        <text x="36" y="34" fontFamily="sans-serif" fontWeight="600" fontSize="7" letterSpacing="1" fill="#4A5A6E">SOLAR PANELS</text>
-      </svg>
-    ),
+    logoSrc: "/brands/waaree.webp",
+    logoAlt: "Waaree Solar — One with the Sun",
   },
   {
     id: "adani-solar",
-    name: "ADANI",
+    name: "ADANI SOLAR",
     subtitle: "Tier-1 PV Modules",
-    logo: (
-      <svg className="h-10 sm:h-12 w-auto fill-current" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 28 C12 16, 24 10, 36 14 C30 20, 24 24, 12 28 Z" fill="#0B2D5C" />
-        <path d="M14 12 C24 8, 38 14, 38 28 C28 26, 20 20, 14 12 Z" fill="#2E8B27" />
-        <circle cx="24" cy="18" r="3" fill="#F2B705" />
-        <text x="46" y="24" fontFamily="sans-serif" fontWeight="800" fontSize="15" letterSpacing="1" fill="currentColor">ADANI</text>
-        <text x="46" y="33" fontFamily="sans-serif" fontWeight="600" fontSize="8" letterSpacing="1.5" fill="#2E8B27">SOLAR</text>
-      </svg>
-    ),
+    logoSrc: "/brands/adani-solar.png",
+    logoAlt: "Adani Solar",
   },
   {
     id: "polycab-wire",
-    name: "POLYCAB WIRE",
+    name: "POLYCAB",
     subtitle: "Solar Cables & Gear",
-    logo: (
-      <svg className="h-10 sm:h-12 w-auto fill-current" viewBox="0 0 170 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="18" cy="20" r="10" fill="#0B2D5C" />
-        <path d="M14 20 L22 20 M18 14 L18 26" stroke="#F2B705" strokeWidth="2.5" strokeLinecap="round" />
-        <text x="34" y="24" fontFamily="sans-serif" fontWeight="900" fontSize="15" letterSpacing="1" fill="currentColor">POLYCAB</text>
-        <text x="34" y="33" fontFamily="sans-serif" fontWeight="600" fontSize="7.5" letterSpacing="1" fill="#4A5A6E">SOLAR WIRE</text>
-      </svg>
-    ),
+    logoSrc: "/brands/polycab.png",
+    logoAlt: "Polycab",
   },
   {
-    id: "exwatt-inverter",
-    name: "EXWATT INVERTER",
+    id: "xwatt-inverter",
+    name: "XWATT",
     subtitle: "Solar Inverters",
-    logo: (
-      <svg className="h-10 sm:h-12 w-auto fill-current" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="10" width="20" height="20" rx="4" fill="#2E8B27" />
-        <path d="M19 13 L14 21 H19 L17 27 L23 19 H18 Z" fill="#F2B705" />
-        <text x="34" y="24" fontFamily="sans-serif" fontWeight="900" fontSize="15" letterSpacing="1" fill="currentColor">EXWATT</text>
-        <text x="34" y="33" fontFamily="sans-serif" fontWeight="600" fontSize="7.5" letterSpacing="1.2" fill="#0B2D5C">INVERTER</text>
-      </svg>
-    ),
+    logoSrc: "/brands/xwatt.svg",
+    logoAlt: "Xwatt Energy Solar Inverters",
   },
 ];
 
@@ -82,11 +58,16 @@ export function BrandsSection() {
           {marqueeBrands.map((brand, idx) => (
             <div
               key={`${brand.id}-${idx}`}
-              className="flex items-center gap-3 grayscale opacity-75 transition-all duration-300 hover:grayscale-0 hover:opacity-100 hover:scale-105 cursor-pointer text-navy dark:text-cream"
+              className="flex items-center gap-3 grayscale opacity-80 transition-all duration-300 hover:grayscale-0 hover:opacity-100 hover:scale-105 cursor-pointer"
               title={brand.name}
             >
               <div className="flex h-12 sm:h-14 items-center justify-center">
-                {brand.logo}
+                <img
+                  src={brand.logoSrc}
+                  alt={brand.logoAlt}
+                  loading="lazy"
+                  className="h-9 sm:h-11 w-auto max-w-[160px] object-contain"
+                />
               </div>
             </div>
           ))}

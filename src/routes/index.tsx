@@ -73,7 +73,60 @@ const featureCards = [
   },
 ];
 
-const tabs = ["Solar Panel", "Commercial", "Residential", "Maintenance"];
+const serviceTabs = [
+  {
+    label: "Solar Panel",
+    image: services,
+    imageAlt: "Two solar engineers with a tablet in front of a panel field",
+    title: "Harnessing Clean Energy:\nA Solar Revolution",
+    description:
+      "From the first rooftop survey to grid connection, our certified crews handle every step. You get high-efficiency Tier-1 Mono-PERC and TOPCon panels sized to your real consumption with a clear payback plan.",
+    bullets: [
+      "Free Consultation Services",
+      "Friendly Installation Partners",
+      "Cost Cutting Financing Options",
+    ],
+  },
+  {
+    label: "Commercial",
+    image: photovoltaic,
+    imageAlt: "Commercial photovoltaic solar array on an industrial facility",
+    title: "Powering Factories,\nOffices & Campuses",
+    description:
+      "Cut daytime operational electricity costs for warehouses, mills, hospitals, and commercial buildings. We engineer high-yield C&I solar plants with rapid ROI and minimal structural disruption.",
+    bullets: [
+      "40% Accelerated Tax Depreciation Benefits",
+      "Custom Tin-Shed, RCC & Carport Structures",
+      "Smart String Inverters & Peak-Load Savings",
+    ],
+  },
+  {
+    label: "Residential",
+    image: heroRight,
+    imageAlt: "Residential rooftop solar panel installation on a modern home",
+    title: "Smart Rooftop Solar\nFor Your Home",
+    description:
+      "Turn your terrace into a reliable clean-energy source and slash monthly electricity bills by up to 90%. Our team handles end-to-end DISCOM net-metering and PM Surya Ghar subsidy paperwork.",
+    bullets: [
+      "Up to ₹78,000 PM Surya Ghar Subsidy Support",
+      "Leak-Proof Elevated & Flush Mounting",
+      "25-Year Linear Performance Warranty",
+    ],
+  },
+  {
+    label: "Maintenance",
+    image: thermal,
+    imageAlt: "Solar system thermal inspection and preventive maintenance",
+    title: "Proactive Care &\n24/7 Plant Monitoring",
+    description:
+      "Keep your solar plant running at peak efficiency year-round with scheduled preventive audits, deep panel cleaning, and real-time inverter fault diagnostics.",
+    bullets: [
+      "Thermal Hotspot & IV Curve Diagnostics",
+      "Scheduled Pressurized Panel Washing",
+      "Rapid On-Site Engineer Dispatch & Telemetry",
+    ],
+  },
+];
 
 const team = [
   { img: team1, name: "Jacob Jones", role: "Lead Installer" },
@@ -96,6 +149,7 @@ function SectionLabel({ children }: { children: string }) {
 }
 
 function Index() {
+  const [activeServiceTab, setActiveServiceTab] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isVideoPaused, setIsVideoPaused] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(false);
@@ -228,10 +282,11 @@ function Index() {
           </div>
           <div className="rounded-lg bg-secondary p-7">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              We come to your solar website where we are doing solar energy's limitless potential
-              and transformative impact on power. Join us to discover its benefits, technology, and
-              possibilities — from the first site survey through commissioning and long-term
-              monitoring of your system.
+              At Vishwas Green Energy Pvt. Ltd. (Vishwas Solar), we help homes and businesses
+              harness the limitless power of the sun with reliable, high-efficiency solar
+              solutions. From your first site survey and subsidy guidance to certified installation,
+              net-metering, and long-term after-sales support, we deliver clean energy built on
+              trust.
             </p>
             <Link
               to="/contact"
@@ -378,53 +433,58 @@ function Index() {
             Services
           </h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {tabs.map((t, i) => (
-              <button
-                key={t}
-                type="button"
-                className={
-                  i === 0
-                    ? "rounded-full bg-brand px-5 py-2 text-xs font-semibold text-brand-foreground shadow-sm transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-                    : "rounded-full bg-secondary px-5 py-2 text-xs font-semibold text-secondary-foreground transition-all duration-200 hover:bg-brand-soft hover:text-brand hover:scale-105 active:scale-95 cursor-pointer"
-                }
-              >
-                {t}
-              </button>
-            ))}
+            {serviceTabs.map((tab, i) => {
+              const isActive = activeServiceTab === i;
+              return (
+                <button
+                  key={tab.label}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveServiceTab(i)}
+                  className={
+                    isActive
+                      ? "rounded-full bg-brand px-5 py-2 text-xs font-semibold text-brand-foreground shadow-sm transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                      : "rounded-full bg-secondary px-5 py-2 text-xs font-semibold text-secondary-foreground transition-all duration-200 hover:bg-brand-soft hover:text-brand hover:scale-105 active:scale-95 cursor-pointer"
+                  }
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="mt-12 grid items-center gap-10 text-left lg:grid-cols-2">
-            <img
-              src={services}
-              alt="Two solar engineers with a tablet in front of a panel field"
-              width={1024}
-              height={768}
-              loading="lazy"
-              className="h-80 w-full object-cover rounded-md"
-            />
-            <div>
-              <h3 className="font-display text-2xl font-extrabold leading-snug tracking-tight">
-                Harnessing Clean Energy:
-                <br />A Solar Revolution
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                From the first rooftop survey to grid connection, our certified crews handle every
-                step. You get a system sized to your real consumption and a clear payback plan.
-              </p>
-              <ul className="mt-6 space-y-3">
-                {[
-                  "Free Consultation Services",
-                  "Friendly Installation Partners",
-                  "Cost Cutting Financing Options",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm font-medium">
-                    <CheckCircle2 className="h-5 w-5 text-brand" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          {(() => {
+            const currentService = serviceTabs[activeServiceTab] ?? serviceTabs[0];
+            if (!currentService) return null;
+            return (
+              <div className="mt-12 grid items-center gap-10 text-left lg:grid-cols-2">
+                <img
+                  src={currentService.image}
+                  alt={currentService.imageAlt}
+                  width={1024}
+                  height={768}
+                  loading="lazy"
+                  className="h-80 w-full object-cover rounded-md"
+                />
+                <div>
+                  <h3 className="font-display text-2xl font-extrabold leading-snug tracking-tight whitespace-pre-line">
+                    {currentService.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                    {currentService.description}
+                  </p>
+                  <ul className="mt-6 space-y-3">
+                    {currentService.bullets.map((item) => (
+                      <li key={item} className="flex items-center gap-3 text-sm font-medium">
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-brand" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
